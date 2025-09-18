@@ -1,0 +1,13 @@
+# Cloudflare Tunnel Configuration
+# Thay thế <your-tunnel-id> bằng tunnel ID thực tế của bạn
+
+tunnel: <your-tunnel-id>
+credentials-file: ./tunnel-credentials.json
+
+ingress:
+  # Route tất cả traffic đến localhost:5000
+  - hostname: your-domain.com
+    service: http://localhost:5000
+  
+  # Fallback cho các request không match
+  - service: http_status:404
